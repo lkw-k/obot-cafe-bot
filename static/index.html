@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>카페 모아 챗봇</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17130f;color:#f4ede4;font:15px/1.6 system-ui,sans-serif}
+main{max-width:640px;height:100dvh;margin:auto;display:flex;flex-direction:column;padding:16px;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0}
+#badge{font-size:12px;padding:4px 10px;border-radius:99px;background:#3a2f25;color:#e7b677}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;background:#272019}
+.me{align-self:flex-end;background:#e7b677;color:#1d150d}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+button{border:0;border-radius:99px;padding:8px 14px;background:#272019;color:inherit;cursor:pointer}
+form{display:flex;gap:8px}
+input{flex:1;border:1px solid #3a2f25;border-radius:99px;padding:12px 16px;background:#201a14;color:inherit}
+form button{background:#e7b677;color:#1d150d;font-weight:700}
+</style>
+<main>
+<header><h1>☕ 카페 모아</h1><span id="badge">연결 중</span></header>
+<div id="log"></div>
+<div id="chips"></div>
+<form id="form"><input id="input" placeholder="메뉴를 물어보세요" maxlength="1000" autocomplete="off"><button>보내기</button></form>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let url = "/demo/chat", history = [];
+function add(text, me) {
+  const d = document.createElement("div");
+  d.className = "msg" + (me ? " me" : "");
+  d.textContent = text;
+  $("log").append(d);
+  d.scrollIntoView();
+  return d;
+}
+async function init() {
+  const { live } = await (await fetch("/mode")).json();
+  let label = "연습 모드 (CSV)";
+  if (live) {
+    const h = await (await fetch("/obot/health")).json();
+    const bot = h.bots[0], rag = h.rags[0];
+    url = bot ? "/obot/bots/" + bot + "/chat" : "/obot/rag/" + rag + "/chat";
+    label = "OBot · " + (bot || rag) + " · " + (h.llm || "LLM 키 없음");
+  }
+  $("badge").textContent = label;
+  add("안녕하세요! 메뉴, 가격, 알레르기를 물어보세요.");
+}
+async function send(message) {
+  add(message, true);
+  const out = add("…");
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, history: history.slice(-10) }) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || r.status);
+    out.textContent = data.answer;
+    history.push({ role: "user", content: message }, { role: "assistant", content: data.answer.slice(0, 1000) });
+  } catch (e) {
+    out.textContent = "오류: " + e.message;
+  }
+}
+for (const q of ["커피 메뉴 알려줘", "디저트 뭐 있어?", "치즈케이크 알레르기"]) {
+  const b = document.createElement("button");
+  b.textContent = q;
+  b.onclick = () => send(q);
+  $("chips").append(b);
+}
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const v = $("input").value.trim();
+  $("input").value = "";
+  if (v) send(v);
+};
+init();
+</script>
+</html>
