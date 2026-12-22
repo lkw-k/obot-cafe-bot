@@ -1,0 +1,15 @@
+{
+  "id_field": "menu_id",
+  "text_fields": ["name", "description", "category", "allergens"],
+  "numeric_fields": ["price", "caffeine_mg", "stock", "rating"],
+  "filter_fields": ["category", "temperature", "allergens"],
+  "display_fields": ["menu_id", "name", "category", "price", "temperature", "caffeine_mg", "allergens", "stock", "rating"],
+  "doc_summary": "\uce74\ud398 \uba54\ub274 24\uc885\uc758 \uce74\ud14c\uace0\ub9ac, \uac00\uaca9, \uc628\ub3c4, \uce74\ud398\uc778, \uc54c\ub808\ub974\uae30 \uc720\ubc1c \uc131\ubd84, \uc7ac\uace0, \ud3c9\uc810, \uc124\uba85\uc744 \ub2f4\uc740 \uba54\ub274\ud45c",
+  "default_top_k": 5,
+  "query_task": "Answer customer questions about cafe menu items by searching descriptions or computing aggregates over price, caffeine, stock, and rating.",
+  "slug": "cafe-menu",
+  "document": "cafe_menu.csv",
+  "obot_template_version": "1.0.0",
+  "config_source": "claude",
+  "obot_base_url": "https://obot.https.gsmsv.site/api/v1"
+}

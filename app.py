@@ -6,11 +6,13 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
+from obot_rag.router import router as obot_router
 
 BASE = Path(__file__).parent
 load_dotenv(BASE / ".env")
 
 app = FastAPI()
+app.include_router(obot_router)
 LIVE = (BASE / "obot_rag").is_dir()
 if LIVE:
     from obot_rag.router import router

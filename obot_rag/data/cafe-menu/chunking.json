@@ -1,0 +1,6 @@
+{
+  "strategy": "record",
+  "max_chars": 600,
+  "overlap": 0,
+  "record_template": "[{menu_id}] {name} | \uce74\ud14c\uace0\ub9ac: {category} | \uac00\uaca9: {price}\uc6d0 | \uc628\ub3c4: {temperature} | \uce74\ud398\uc778: {caffeine_mg}mg | \uc54c\ub808\ub974\uae30: {allergens} | \uc7ac\uace0: {stock} | \ud3c9\uc810: {rating} | \uc124\uba85: {description}"
+}

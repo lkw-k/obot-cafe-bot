@@ -1,0 +1,17 @@
+{
+  "obot_template_version": "1.0.0",
+  "slug": "cafe-menu",
+  "embedding_mode": "obot",
+  "embedding_model": "obot-embed",
+  "dim": 1024,
+  "normalized": true,
+  "content_hash": "5f8dde4e7f36273a0161f24873ca5c2780e6cc388571cede0bdcc3548de3a699",
+  "chunk_count": 24,
+  "shards": [
+    {
+      "file": "embeddings-000.f16.npy",
+      "rows": 24,
+      "sha256": "47be0c10808fcecd81427b46e6281c57b5e3e987f04f343f692824b8766270b3"
+    }
+  ]
+}
