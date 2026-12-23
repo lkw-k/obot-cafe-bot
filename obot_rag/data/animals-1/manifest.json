@@ -1,0 +1,11 @@
+{
+  "obot_template_version": "1.0.0",
+  "slug": "animals-1",
+  "embedding_mode": "user",
+  "embedding_model": null,
+  "dim": null,
+  "normalized": true,
+  "content_hash": "2a40fbb2bd4376fd6faa30dc88fcb0fe5fa1a1c4d0b22dad2b65fb0a2a50d38a",
+  "chunk_count": 30,
+  "shards": []
+}
