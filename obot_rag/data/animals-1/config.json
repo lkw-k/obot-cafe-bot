@@ -1,0 +1,15 @@
+{
+  "id_field": "\uc774\ub984",
+  "text_fields": ["\uc11c\uc2dd\uc9c0", "\uba39\uc774", "\ud2b9\uc9d5"],
+  "numeric_fields": [],
+  "filter_fields": ["\ubd84\ub958"],
+  "display_fields": ["\uc774\ub984", "\ubd84\ub958", "\uc11c\uc2dd\uc9c0", "\uba39\uc774", "\ud2b9\uc9d5"],
+  "doc_summary": "\ub3d9\ubb3c 30\uc885\uc758 \uc774\ub984, \ubd84\ub958(\ud3ec\uc720\ub958\u00b7\uc870\ub958 \ub4f1 7\uac1c), \uc11c\uc2dd\uc9c0, \uba39\uc774, \ud2b9\uc9d5\uc744 \uc815\ub9ac\ud55c \ud45c\uc785\ub2c8\ub2e4.",
+  "default_top_k": 5,
+  "query_task": "Find animals matching a question about their category, habitat, diet, or distinctive traits, and answer using the matching records.",
+  "slug": "animals-1",
+  "document": "animals (1).csv",
+  "obot_template_version": "1.0.0",
+  "config_source": "claude",
+  "obot_base_url": "https://obot.https.gsmsv.site/api/v1"
+}
