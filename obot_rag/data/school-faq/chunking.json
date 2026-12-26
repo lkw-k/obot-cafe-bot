@@ -1,0 +1,6 @@
+{
+  "strategy": "record",
+  "max_chars": 600,
+  "overlap": 0,
+  "record_template": "[{\ubd84\ub958}] ({\ub300\uc0c1}) \uc9c8\ubb38: {\uc9c8\ubb38}\n\ub2f5\ubcc0: {\ub2f5\ubcc0}\n\uc870\ud68c\uc218: {\uc870\ud68c\uc218}"
+}
