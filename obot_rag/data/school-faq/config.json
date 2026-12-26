@@ -1,0 +1,15 @@
+{
+  "id_field": "id",
+  "text_fields": ["\uc9c8\ubb38", "\ub2f5\ubcc0"],
+  "numeric_fields": ["\uc870\ud68c\uc218"],
+  "filter_fields": ["\ubd84\ub958", "\ub300\uc0c1"],
+  "display_fields": ["id", "\ubd84\ub958", "\ub300\uc0c1", "\uc9c8\ubb38", "\ub2f5\ubcc0", "\uc870\ud68c\uc218"],
+  "doc_summary": "\ud559\uad50 \uc0dd\ud65c \uad00\ub828 \uc790\uc8fc \ubb3b\ub294 \uc9c8\ubb38(FAQ) 200\uac74\uc73c\ub85c, \ubd84\ub958\u00b7\ub300\uc0c1 \ud559\ub144\ubcc4 \uc9c8\ubb38, \ub2f5\ubcc0, \uc870\ud68c\uc218\ub97c \ub2f4\uace0 \uc788\ub2e4.",
+  "default_top_k": 5,
+  "query_task": "Find school FAQ entries matching the student\u0027s question by category and grade, and answer using the stored answer text or aggregate view counts.",
+  "slug": "school-faq",
+  "document": "school_faq.csv",
+  "obot_template_version": "1.0.0",
+  "config_source": "claude",
+  "obot_base_url": "https://obot.https.gsmsv.site/api/v1"
+}

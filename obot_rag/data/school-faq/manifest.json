@@ -1,0 +1,17 @@
+{
+  "obot_template_version": "1.0.0",
+  "slug": "school-faq",
+  "embedding_mode": "obot",
+  "embedding_model": "obot-embed",
+  "dim": 1024,
+  "normalized": true,
+  "content_hash": "1553200a3e10e91ba12ae43d26f824559845f0c7f6fddb339fb46f40a77a947f",
+  "chunk_count": 200,
+  "shards": [
+    {
+      "file": "embeddings-000.f16.npy",
+      "rows": 200,
+      "sha256": "d20be6be1630305dd693bc2c1b29f39bfceff28319d8ff29dca7391a29b1e2f2"
+    }
+  ]
+}
